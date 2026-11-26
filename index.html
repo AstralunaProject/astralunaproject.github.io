@@ -12,6 +12,12 @@
   <meta property="og:title" content="Overwind's projects">
   <meta property="og:description" content="Year in review for Strava, Garmin and Kobo, Brazilian payroll tools and developer utilities. Free and open source.">
   <meta property="og:url" content="https://astralunaproject.github.io/">
+  <meta property="og:image" content="https://astralunaproject.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Overwind's projects: the page header under a night sky with a crescent moon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://astralunaproject.github.io/og.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1446'/%3E%3Ccircle cx='34' cy='32' r='16' fill='%23f5e6b8'/%3E%3Ccircle cx='42' cy='26' r='14' fill='%231a1446'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ff9ec4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/zen-maru-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js");</script>
@@ -118,8 +124,29 @@
     footer p { margin: 0; font-size: 1.05rem; }
 
     /* Hidden only when the script that reveals it is running: without JS the sections stay visible. */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s, transform 0.7s; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .js .reveal.in { opacity: 1; transform: none; }
+    /* Each part enters its own way instead of the same rise everywhere. */
+    /* Section heads: the sticker gets slapped on, overshooting before it settles. */
+    .js .section-head.reveal { transform: none; }
+    .js .section-head.reveal .sticker { opacity: 0; scale: 0.6; rotate: -14deg; transition: opacity 0.3s 0.15s, scale 0.6s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.6s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .js .section-head.reveal .sticker.left { rotate: 14deg; }
+    .js .section-head.reveal.in .sticker { opacity: 1; scale: 1; rotate: 3deg; }
+    .js .section-head.reveal.in .sticker.left { rotate: -3deg; }
+    /* Project cards: the card slides in and its screenshot is wiped in left to right. */
+    .js .work.reveal { transform: translateX(-28px); }
+    .js .work.reveal.in { transform: none; }
+    .js .work.reveal img { clip-path: inset(0 100% 0 0 round 14px); transition: clip-path 0.9s 0.2s cubic-bezier(0.65, 0, 0.35, 1); }
+    .js .work.reveal.in img { clip-path: inset(0 0 0 0 round 14px); }
+    /* Library list: the box fades, its lines arrive one after another. */
+    .js .libs.reveal { transform: none; }
+    .js .libs.reveal li { opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+    .js .libs.reveal.in li { opacity: 1; transform: none; }
+    .js .libs.reveal.in li:nth-child(2) { transition-delay: 0.12s; }
+    .js .libs.reveal.in li:nth-child(3) { transition-delay: 0.24s; }
+    /* Footer: just fades, the sleeping Frieren does not need an entrance. */
+    .js footer.reveal { transform: none; transition-duration: 1.2s; }
+    .js .section-head.reveal.in .sticker:hover { rotate: 0deg; scale: 1.04; transition-delay: 0s; }
 
     ::selection { background: var(--sakura); color: var(--deep); }
     html { scrollbar-color: var(--dusk) var(--deep); }
@@ -272,6 +299,7 @@
 
     if (reduced) {
       for (const video of document.querySelectorAll("video")) { video.removeAttribute("autoplay"); video.pause(); }
+      for (const element of document.querySelectorAll(".reveal")) element.classList.add("in");
     } else {
       const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
