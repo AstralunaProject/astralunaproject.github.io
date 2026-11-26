@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://astralunaproject.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1446'/%3E%3Ccircle cx='34' cy='32' r='16' fill='%23f5e6b8'/%3E%3Ccircle cx='42' cy='26' r='14' fill='%231a1446'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ff9ec4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/zen-maru-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,7 +101,7 @@
     .aside { margin: 0; color: var(--haze); }
 
     .work { display: grid; grid-template-columns: 230px 1fr; gap: 26px; padding: 20px; margin-bottom: 18px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 22px; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
-    .work:hover { transform: translateY(-4px); border-color: rgba(255, 158, 196, 0.45); box-shadow: 0 14px 40px -12px rgba(255, 158, 196, 0.35); }
+    .work:hover { transform: translateY(-4px); border-color: rgba(255, 158, 196, 0.45); box-shadow: 0 16px 36px -14px rgba(5, 7, 20, 0.85); }
     .work img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: top left; border-radius: 14px; display: block; background: var(--dusk); }
     .work h3 { margin: 4px 0 6px; font-size: 1.5rem; line-height: 1.2; color: var(--moonlight); }
     .work p { margin: 0 0 10px; }
@@ -116,8 +117,12 @@
     footer { display: grid; grid-template-columns: 190px 1fr; gap: 28px; align-items: center; margin-top: 88px; color: var(--haze); }
     footer p { margin: 0; font-size: 1.05rem; }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s, transform 0.7s; }
-    .reveal.in { opacity: 1; transform: none; }
+    /* Hidden only when the script that reveals it is running: without JS the sections stay visible. */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s, transform 0.7s; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    ::selection { background: var(--sakura); color: var(--deep); }
+    html { scrollbar-color: var(--dusk) var(--deep); }
 
     @media (max-width: 720px) {
       header, .section-head { grid-template-columns: 1fr; }
@@ -125,7 +130,7 @@
       .sticker { max-width: 240px; }
       .work { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
       footer { grid-template-columns: 130px 1fr; }
-      .moon { width: 64px; height: 64px; top: 28px; }
+      .moon { width: 48px; height: 48px; top: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -162,7 +167,7 @@
         <p class="aside">Open the page, drop a file, done. Each one keeps working offline after the first visit.</p>
       </div>
       <figure class="sticker left">
-        <video autoplay muted loop playsinline width="498" height="282" aria-label="Frieren stuck head first in a mimic chest while Fern watches"
+        <video autoplay muted loop playsinline loading="lazy" width="498" height="282" aria-label="Frieren stuck head first in a mimic chest while Fern watches"
           src="https://media.tenor.com/NSqnTvyDe8wAAAPo/frieren-mimic.mp4"></video>
         <figcaption>me opening a PR titled "small fix"</figcaption>
       </figure>
@@ -174,7 +179,7 @@
         <h3>nokudos</h3>
         <p>Turns a Strava or Garmin data export into a year in review: every route on one map, totals, personal bests from the GPS tracks and a card to post.</p>
         <p class="joke">Strava wanted a subscription for this. I wanted a weekend project.</p>
-        <p class="links"><a href="nokudos/">Open nokudos</a><a href="https://github.com/AstralunaProject/nokudos">Source</a></p>
+        <p class="links"><a href="nokudos/">Open nokudos</a><a href="https://github.com/AstralunaProject/nokudos" aria-label="nokudos source code">Source</a></p>
       </div>
     </article>
 
@@ -184,7 +189,7 @@
         <h3>readrecap</h3>
         <p>Reads the stats database of a Kobo or of KOReader and shows your reading year: books finished, hours, streaks, the time of day you read.</p>
         <p class="joke">Also confirms that you started 31 books and finished 4.</p>
-        <p class="links"><a href="readrecap/">Open readrecap</a><a href="https://github.com/AstralunaProject/readrecap">Source</a></p>
+        <p class="links"><a href="readrecap/">Open readrecap</a><a href="https://github.com/AstralunaProject/readrecap" aria-label="readrecap source code">Source</a></p>
       </div>
     </article>
 
@@ -194,7 +199,7 @@
         <h3>songlift</h3>
         <p>Moves your Spotify playlists and liked songs to Navidrome, Jellyfin or M3U files, straight from your Spotify data export. No Spotify API involved.</p>
         <p class="joke">Spotify limited its API to five users. The export has no such opinion.</p>
-        <p class="links"><a href="songlift/">Open songlift</a><a href="https://github.com/AstralunaProject/songlift">Source</a></p>
+        <p class="links"><a href="songlift/">Open songlift</a><a href="https://github.com/AstralunaProject/songlift" aria-label="songlift source code">Source</a></p>
       </div>
     </article>
 
@@ -204,7 +209,7 @@
         <h3>Brazilian severance calculator</h3>
         <p>How much you get when you leave a job under Brazil's CLT, for every kind of termination including fixed-term contracts, with 2026 social security and income tax already taken out. Your salary never leaves the browser.</p>
         <p class="joke">For checking HR's math before you sign, not after.</p>
-        <p class="links"><a href="calculadora-rescisao-clt/">Open the calculator</a><a href="https://github.com/AstralunaProject/calculadora-rescisao-clt">Source</a></p>
+        <p class="links"><a href="calculadora-rescisao-clt/">Open the calculator</a><a href="https://github.com/AstralunaProject/calculadora-rescisao-clt" aria-label="calculadora-rescisao-clt source code">Source</a></p>
       </div>
     </article>
 
@@ -214,7 +219,7 @@
         <h3>cnpj-alfa-scan</h3>
         <p>Brazil's CNPJ gets letters in July 2026, and a lot of code still stores it as a number. This finds the <code>BIGINT</code> columns, <code>parseInt</code> calls and <code>\d{14}</code> checks first.</p>
         <p class="joke">Cheaper than finding out in production.</p>
-        <p class="links"><a href="cnpj-alfa-scan/">Scan in the browser</a><a href="https://github.com/AstralunaProject/cnpj-alfa-scan">Source</a></p>
+        <p class="links"><a href="cnpj-alfa-scan/">Scan in the browser</a><a href="https://github.com/AstralunaProject/cnpj-alfa-scan" aria-label="cnpj-alfa-scan source code">Source</a></p>
       </div>
     </article>
 
@@ -224,20 +229,20 @@
         <p class="aside">For when the problem is yours and the server is too.</p>
       </div>
       <figure class="sticker">
-        <video autoplay muted loop playsinline width="400" height="360" aria-label="Frieren reading a book by a campfire"
+        <video autoplay muted loop playsinline loading="lazy" width="400" height="360" aria-label="Frieren reading a book by a campfire"
           src="https://media.tenor.com/SoEwkNSZshYAAAPo/anime-frieren.mp4"></video>
         <figcaption>reading the 200-page eSocial manual so you don't have to</figcaption>
       </figure>
     </div>
     <ul class="libs reveal">
-      <li><strong>esocial-ts</strong> builds, validates, signs and sends eSocial events from Node.js, with the A1 certificate kept on your machine. <a href="https://github.com/AstralunaProject/esocial-ts">Source</a>, <a href="https://www.npmjs.com/package/esocial-ts">npm</a></li>
-      <li><strong>open-servicedesk</strong> is an IT helpdesk for small companies: tickets, SLAs, email and an asset inventory on your own server. <a href="https://github.com/AstralunaProject/open-servicedesk">Source</a></li>
-      <li><strong>open-contrib</strong> is a GitHub Action that turns a good first issue into an onboarding roadmap for whoever picks it up. <a href="https://github.com/AstralunaProject/open-contrib">Source</a></li>
+      <li><strong>esocial-ts</strong> builds, validates, signs and sends eSocial events from Node.js, with the A1 certificate kept on your machine. <a href="https://github.com/AstralunaProject/esocial-ts" aria-label="esocial-ts source code">Source</a>, <a href="https://www.npmjs.com/package/esocial-ts">npm</a></li>
+      <li><strong>open-servicedesk</strong> is an IT helpdesk for small companies: tickets, SLAs, email and an asset inventory on your own server. <a href="https://github.com/AstralunaProject/open-servicedesk" aria-label="open-servicedesk source code">Source</a></li>
+      <li><strong>open-contrib</strong> is a GitHub Action that turns a good first issue into an onboarding roadmap for whoever picks it up. <a href="https://github.com/AstralunaProject/open-contrib" aria-label="open-contrib source code">Source</a></li>
     </ul>
 
     <footer class="reveal">
       <figure class="sticker left">
-        <video autoplay muted loop playsinline width="498" height="324" aria-label="Frieren asleep, rolled up in a sleeping bag"
+        <video autoplay muted loop playsinline loading="lazy" width="498" height="324" aria-label="Frieren asleep, rolled up in a sleeping bag"
           src="https://media.tenor.com/VXMtgC9hpGwAAAPo/frieren-sleep.mp4"></video>
       </figure>
       <p>Sleep schedule: deprecated. The rest of the mess is on <a href="https://github.com/AstralunaProject">GitHub</a>.</p>
