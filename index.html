@@ -191,11 +191,11 @@
     <div class="section-head reveal">
       <div>
         <h2>In the browser</h2>
-        <p class="aside">Open the page, drop a file, done. Each one keeps working offline after the first visit.</p>
+        <p class="aside">Open the page, drop a file, done. Nothing is uploaded: they run on your own machine.</p>
       </div>
       <figure class="sticker left">
-        <video autoplay muted loop playsinline loading="lazy" width="498" height="282" aria-label="Frieren stuck head first in a mimic chest while Fern watches"
-          src="https://media.tenor.com/NSqnTvyDe8wAAAPo/frieren-mimic.mp4"></video>
+        <video autoplay muted loop playsinline preload="none" width="498" height="282" aria-label="Frieren stuck head first in a mimic chest while Fern watches"
+          data-src="https://media.tenor.com/NSqnTvyDe8wAAAPo/frieren-mimic.mp4"></video>
         <figcaption>me opening a PR titled "small fix"</figcaption>
       </figure>
     </div>
@@ -256,8 +256,8 @@
         <p class="aside">For when the problem is yours and the server is too.</p>
       </div>
       <figure class="sticker">
-        <video autoplay muted loop playsinline loading="lazy" width="400" height="360" aria-label="Frieren reading a book by a campfire"
-          src="https://media.tenor.com/SoEwkNSZshYAAAPo/anime-frieren.mp4"></video>
+        <video autoplay muted loop playsinline preload="none" width="400" height="360" aria-label="Frieren reading a book by a campfire"
+          data-src="https://media.tenor.com/SoEwkNSZshYAAAPo/anime-frieren.mp4"></video>
         <figcaption>reading the 200-page eSocial manual so you don't have to</figcaption>
       </figure>
     </div>
@@ -269,8 +269,8 @@
 
     <footer class="reveal">
       <figure class="sticker left">
-        <video autoplay muted loop playsinline loading="lazy" width="498" height="324" aria-label="Frieren asleep, rolled up in a sleeping bag"
-          src="https://media.tenor.com/VXMtgC9hpGwAAAPo/frieren-sleep.mp4"></video>
+        <video autoplay muted loop playsinline preload="none" width="498" height="324" aria-label="Frieren asleep, rolled up in a sleeping bag"
+          data-src="https://media.tenor.com/VXMtgC9hpGwAAAPo/frieren-sleep.mp4"></video>
       </figure>
       <p>Sleep schedule: deprecated. The rest of the mess is on <a href="https://github.com/AstralunaProject">GitHub</a>.</p>
     </footer>
@@ -310,6 +310,17 @@
       }, { threshold: 0.12 });
       for (const element of document.querySelectorAll(".reveal")) observer.observe(element);
     }
+
+    // The clips further down only load when they come near the screen (loading="lazy" does nothing on <video>)
+    const loader = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (reduced) entry.target.preload = "metadata"; // no autoplay then, so at least show the first frame
+        entry.target.src = entry.target.dataset.src;
+        loader.unobserve(entry.target);
+      }
+    }, { rootMargin: "300px" });
+    for (const video of document.querySelectorAll("video[data-src]")) loader.observe(video);
   </script>
 </body>
 </html>
